@@ -32,12 +32,14 @@ docker compose run --rm -v "$PWD:/tripod" xhgui php external/import.php -f /trip
 
 ### Importing profiling data from CircleCI artifact
 
-1. From the CircleCI job, Artifacts tab, download `xhgui.data.jsonl` under `profiler`.
-2. Run import:
+From the CircleCI job, Artifacts tab, download `xhgui.data.jsonl` under `profiler`.
 
-    ```sh
-    # Change into the folder where artifact was downloaded to
-    cd "$HOME/Downloads"
-    # Import the file (the browser is likely to rename it to `xhgui.data.txt`
-    docker compose run --rm -v "$PWD:/profiler" xhgui php external/import.php -f /profiler/xhgui.data.txt
-    ```
+Then run import:
+
+```sh
+# Change into the folder where artifact was downloaded to
+cd "$HOME/Downloads"
+
+# Import the file (the browser is likely to rename it to `xhgui.data.txt`
+docker compose run --rm -v "$PWD:/profiler" xhgui php external/import.php -f /profiler/xhgui.data.txt
+```
