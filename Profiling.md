@@ -18,8 +18,26 @@ Now GUI is available at http://xhgui.127.0.0.1.nip.io:8142/ or http://localhost:
 
 ## Import profiling data to XHGUI
 
-The XHGUI repo includes `./external/import.php` script to import the data from a JSON-lines file. In the Docker Compose setup this can be done as:
+The XHGUI repo includes `./external/import.php` script to import the data from a JSON-lines file:
 
 ```sh
-docker compose run --rm -v "${DEVELOPMENT_WORK_DIR}/tripod-php:/tripod-php" xhgui php external/import.php -f /tripod-php/profiler/xhgui.data.jsonl
+php external/import.php -f <file_path>
 ```
+
+In the Docker Compose setup this can be done as:
+
+```sh
+docker compose run --rm -v "$PWD:/tripod" xhgui php external/import.php -f /tripod/profiler/xhgui.data.jsonl
+```
+
+### Importing profiling data from CircleCI artifact
+
+1. From the CircleCI job, Artifacts tab, download `xhgui.data.jsonl` under `profiler`.
+2. Run import:
+
+    ```sh
+    # Change into the folder where artifact was downloaded to
+    cd "$HOME/Downloads"
+    # Import the file (the browser is likely to rename it to `xhgui.data.txt`
+    docker compose run --rm -v "$PWD:/profiler" xhgui php external/import.php -f /profiler/xhgui.data.txt
+    ```
